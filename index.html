@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>يومك المميز 🤍</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #080d18;
+  color: #e8dcc5;
+  font-family: Tahoma, sans-serif;
+  text-align: center;
+}
+
+section {
+  min-height: 100vh;
+  padding: 65px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+h1, h2 { color: #d9c5a0; }
+
+p {
+  line-height: 2.2;
+  color: #e1d9ca;
+}
+
+.hero {
+  background:
+  radial-gradient(ellipse at top, #233451 0%, #080d18 65%);
+}
+
+button {
+  background: #d9c5a0;
+  color: #101827;
+  border: none;
+  padding: 14px 30px;
+  border-radius: 30px;
+  font-size: 16px;
+  margin: 12px;
+  cursor: pointer;
+}
+
+.gift {
+  font-size: 100px;
+  margin: 25px;
+  cursor: pointer;
+  animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+  50% { transform: translateY(-12px); }
+}
+
+.hidden { display: none !important; }
+
+.card {
+  background: #14213a;
+  border: 1px solid #b49a72;
+  border-radius: 20px;
+  padding: 28px 20px;
+  max-width: 450px;
+  width: 100%;
+  margin: 15px auto;
+}
+
+.photo {
+  background: #d9c5a0;
+  color: #182238;
+  border-radius: 12px;
+  min-height: 170px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 12px 0;
+  font-size: 18px;
+}
+
+.gold { color: #c7a976; }
+
+footer {
+  color: #c7a976;
+  padding: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+  <p class="gold">لديك مفاجأة صغيرة...</p>
+  <h1>كل عام وأنت بخير 🤍</h1>
+  <p>اليوم مو يوم عادي، اليوم يوم شخص مميز.</p>
+  <div class="gift" onclick="openGift()">🎁</div>
+  <button onclick="openGift()">افتح هديتك</button>
+</section>
+
+<section id="surprise" class="hidden">
+  <h1>مفاجأة لك ✨</h1>
+  <p>أتمنى تكون هذي البداية ليوم جميل يشبهك.</p>
+  <div class="card">
+    <h2>رسالة صغيرة لك</h2>
+    <p>
+      في يوم ميلادك، أتمنى لك أيامًا مليئة بالسعادة،
+      وأحلامًا تتحقق، وسنوات أجمل من كل اللي مضى.
+      وجودك شيء جميل، وكل عام وأنت بخير.
+    </p>
+  </div>
+  <button onclick="showMemories()">شوف ذكرياتنا ♡</button>
+</section>
+
+<section id="memories" class="hidden">
+  <h1>بعض الذكريات 📷</h1>
+  <p>كل صورة لها حكاية جميلة.</p>
+  <div class="card">
+    <div class="photo">مكان صورتنا الأولى ♡</div>
+    <div class="photo">ذكرى ما أنساها ♡</div>
+    <div class="photo">أجمل لحظاتنا ♡</div>
+  </div>
+  <button onclick="showWish()">أمنية لك 🌙</button>
+</section>
+
+<section id="wish" class="hidden hero">
+  <p class="gold">أمنيتي لك...</p>
+  <h1>أن تكون أيامك جميلة دائمًا</h1>
+  <p>
+    وأن تجد في كل سنة سببًا جديدًا للفرح،
+    وأن تبقى أحلامك قريبة منك،
+    وأن تحمل لك الأيام أجمل المفاجآت.
+  </p>
+  <h2>كل عام وأنت بخير 🤍</h2>
+  <p class="gold">مع كل الحب ♡</p>
+</section>
+
+<footer>صُنعت هذه المفاجأة بكل حب ♡</footer>
+
+<script>
+function openGift() {
+  document.getElementById("surprise").classList.remove("hidden");
+  document.getElementById("surprise").scrollIntoView({behavior:"smooth"});
+}
+
+function showMemories() {
+  document.getElementById("memories").classList.remove("hidden");
+  document.getElementById("memories").scrollIntoView({behavior:"smooth"});
+}
+
+function showWish() {
+  document.getElementById("wish").classList.remove("hidden");
+  document.getElementById("wish").scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
