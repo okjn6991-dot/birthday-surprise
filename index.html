@@ -1,161 +1,437 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>يومك المميز 🤍</title>
+<title>مفاجأة صغيرة 🤍</title>
 
 <style>
-* { box-sizing: border-box; }
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
-  background: #080d18;
-  color: #e8dcc5;
-  font-family: Tahoma, sans-serif;
-  text-align: center;
-}
-
-section {
   min-height: 100vh;
-  padding: 65px 22px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+  background: linear-gradient(145deg, #17151b, #28202a, #35242d);
+  color: #fff4ee;
+  font-family: 'Cairo', sans-serif;
+  overflow-x: hidden;
 }
 
-h1, h2 { color: #d9c5a0; }
+.scene {
+  min-height: 100vh;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 28px 22px;
+  animation: appear 1s ease;
+}
+
+.scene.active {
+  display: flex;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(13px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1, h2, p {
+  font-weight: 400;
+}
+
+h1 {
+  font-family: 'Amiri', serif;
+  font-size: clamp(30px, 8vw, 43px);
+  line-height: 1.7;
+  margin: 15px 0;
+}
 
 p {
+  color: #e9d9d5;
   line-height: 2.2;
-  color: #e1d9ca;
+  font-size: 16px;
 }
 
-.hero {
-  background:
-  radial-gradient(ellipse at top, #233451 0%, #080d18 65%);
+.small {
+  font-size: 13px;
+  color: #c5a9a9;
+  letter-spacing: 1px;
 }
 
 button {
-  background: #d9c5a0;
-  color: #101827;
-  border: none;
-  padding: 14px 30px;
-  border-radius: 30px;
-  font-size: 16px;
-  margin: 12px;
+  font-family: 'Cairo', sans-serif;
+  border: 1px solid #d5a9a9;
+  background: #a76e7c;
+  color: white;
+  border-radius: 35px;
+  padding: 12px 29px;
+  font-size: 15px;
   cursor: pointer;
+  margin-top: 22px;
+  transition: .3s;
+  box-shadow: 0 5px 25px #0003;
 }
 
-.gift {
-  font-size: 100px;
-  margin: 25px;
-  cursor: pointer;
-  animation: float 2s infinite ease-in-out;
+button:active {
+  transform: scale(.96);
+}
+
+button:hover {
+  background: #bd8792;
+}
+
+.decoration {
+  color: #d7a3ae;
+  font-size: 27px;
+  letter-spacing: 12px;
+  margin: 12px;
+}
+
+.heart {
+  font-size: 55px;
+  color: #c78a9a;
+  animation: float 3s ease-in-out infinite;
 }
 
 @keyframes float {
-  50% { transform: translateY(-12px); }
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
 
-.hidden { display: none !important; }
+/* الظرف */
 
-.card {
-  background: #14213a;
-  border: 1px solid #b49a72;
-  border-radius: 20px;
-  padding: 28px 20px;
-  max-width: 450px;
+.envelope {
+  width: 190px;
+  height: 125px;
+  position: relative;
+  margin: 35px auto;
+  background: #d8b7ad;
+  border-radius: 5px;
+  box-shadow: 0 12px 35px #0005;
+}
+
+.envelope:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 95px solid transparent;
+  border-right: 95px solid transparent;
+  border-top: 75px solid #edcec4;
+  z-index: 2;
+}
+
+.envelope:after {
+  content: "♡";
+  position: absolute;
+  color: #a66c7b;
+  font-size: 35px;
+  top: 63px;
+  left: 78px;
+  z-index: 3;
+}
+
+/* مشهد القلم */
+
+.pencil-scene {
   width: 100%;
+  max-width: 300px;
+  height: 180px;
+  position: relative;
   margin: 15px auto;
-}
-
-.photo {
-  background: #d9c5a0;
-  color: #182238;
-  border-radius: 12px;
-  min-height: 170px;
   display: flex;
-  justify-content: center;
   align-items: center;
-  margin: 12px 0;
-  font-size: 18px;
+  justify-content: center;
 }
 
-.gold { color: #c7a976; }
-
-footer {
-  color: #c7a976;
-  padding: 30px;
+.pencil {
+  font-size: 75px;
+  transform: rotate(-35deg);
+  animation: pencilMove 3s ease-in-out infinite;
+  filter: drop-shadow(0 7px 8px #0005);
 }
+
+@keyframes pencilMove {
+  0%,100% { transform: rotate(-35deg) translateY(0); }
+  50% { transform: rotate(-25deg) translateY(-9px); }
+}
+
+.sparkle {
+  position: absolute;
+  color: #e9b6c1;
+  font-size: 23px;
+  animation: float 2.5s infinite;
+}
+
+.s1 { top: 15px; right: 30px; }
+.s2 { bottom: 20px; left: 35px; animation-delay: .7s; }
+.s3 { top: 55px; left: 25px; animation-delay: 1s; }
+
+.little-heart {
+  position: absolute;
+  bottom: 5px;
+  right: 45px;
+  color: #c9899a;
+  font-size: 30px;
+  transform: rotate(-15deg);
+}
+
+/* الرسالة */
+
+.letter {
+  background: #f3e7df;
+  color: #59434a;
+  width: 100%;
+  max-width: 430px;
+  padding: 32px 23px;
+  border-radius: 5px;
+  box-shadow: 0 15px 45px #0005;
+  position: relative;
+  line-height: 2.4;
+  animation: appear 1.2s ease;
+}
+
+.letter h2 {
+  font-family: 'Amiri', serif;
+  color: #95616f;
+  font-size: 29px;
+}
+
+.letter p {
+  color: #634c51;
+  font-size: 16px;
+  line-height: 2.5;
+}
+
+.signature {
+  color: #a76e7c;
+  font-family: 'Amiri', serif;
+  font-size: 23px;
+  margin-top: 15px;
+}
+
+.floating {
+  position: fixed;
+  pointer-events: none;
+  color: #e4b2bd;
+  opacity: .5;
+  animation: drift 9s linear infinite;
+}
+
+@keyframes drift {
+  from { transform: translateY(110vh) rotate(0deg); }
+  to { transform: translateY(-10vh) rotate(180deg); }
+}
+
+.music-button {
+  position: fixed;
+  bottom: 15px;
+  left: 15px;
+  font-size: 12px;
+  padding: 8px 15px;
+  background: #57404c;
+  border-color: #a77d8a;
+  z-index: 10;
+}
+
 </style>
 </head>
 
 <body>
 
-<section class="hero">
-  <p class="gold">لديك مفاجأة صغيرة...</p>
-  <h1>كل عام وأنت بخير 🤍</h1>
-  <p>اليوم مو يوم عادي، اليوم يوم شخص مميز.</p>
-  <div class="gift" onclick="openGift()">🎁</div>
-  <button onclick="openGift()">افتح هديتك</button>
+<div class="floating" style="left:12%; animation-delay:1s;">♡</div>
+<div class="floating" style="left:78%; animation-delay:4s;">✦</div>
+<div class="floating" style="left:48%; animation-delay:7s;">♡</div>
+
+<button class="music-button" onclick="toggleMusic()" id="musicButton">
+تشغيل اللحن ♫
+</button>
+
+<!-- المشهد الأول -->
+
+<section class="scene active" id="scene1">
+  <div class="decoration">♡ ✧ ♡</div>
+  <div class="heart">♡</div>
+
+  <h1>حمودي، عندي إلك مفاجأة صغيرة 🤍</h1>
+
+  <p>في شي بسيط حبيت أعمله إلك<br>ومخبّيته هون مخصوص.</p>
+
+  <button onclick="showScene(2)">اضغط هون لتفتح هديتك</button>
 </section>
 
-<section id="surprise" class="hidden">
-  <h1>مفاجأة لك ✨</h1>
-  <p>أتمنى تكون هذي البداية ليوم جميل يشبهك.</p>
-  <div class="card">
-    <h2>رسالة صغيرة لك</h2>
-    <p>
-      في يوم ميلادك، أتمنى لك أيامًا مليئة بالسعادة،
-      وأحلامًا تتحقق، وسنوات أجمل من كل اللي مضى.
-      وجودك شيء جميل، وكل عام وأنت بخير.
-    </p>
+<!-- المشهد الثاني -->
+
+<section class="scene" id="scene2">
+
+  <div class="envelope"></div>
+
+  <h1>إلك رسالة صغيرة...</h1>
+
+  <p>بس قبل ما تفتحها،<br>لسه في شي تاني ناطرَك.</p>
+
+  <button onclick="showScene(3)">كمّل المفاجأة 🤍</button>
+
+</section>
+
+<!-- المشهد الثالث: القلم -->
+
+<section class="scene" id="scene3">
+
+  <div class="decoration">✧ ♡ ✧</div>
+
+  <h1>كل حكاية حلوة إلها لمسة خاصة</h1>
+
+  <div class="pencil-scene">
+    <span class="sparkle s1">✦</span>
+    <span class="sparkle s2">✧</span>
+    <span class="sparkle s3">♡</span>
+    <div class="pencil">✏️</div>
+    <span class="little-heart">♡</span>
   </div>
-  <button onclick="showMemories()">شوف ذكرياتنا ♡</button>
-</section>
 
-<section id="memories" class="hidden">
-  <h1>بعض الذكريات 📷</h1>
-  <p>كل صورة لها حكاية جميلة.</p>
-  <div class="card">
-    <div class="photo">مكان صورتنا الأولى ♡</div>
-    <div class="photo">ذكرى ما أنساها ♡</div>
-    <div class="photo">أجمل لحظاتنا ♡</div>
-  </div>
-  <button onclick="showWish()">أمنية لك 🌙</button>
-</section>
-
-<section id="wish" class="hidden hero">
-  <p class="gold">أمنيتي لك...</p>
-  <h1>أن تكون أيامك جميلة دائمًا</h1>
   <p>
-    وأن تجد في كل سنة سببًا جديدًا للفرح،
-    وأن تبقى أحلامك قريبة منك،
-    وأن تحمل لك الأيام أجمل المفاجآت.
+    وفي حكايات بتصير حلوة<br>
+    حتى لو كانت بيننا وبينها مسافات.
   </p>
-  <h2>كل عام وأنت بخير 🤍</h2>
-  <p class="gold">مع كل الحب ♡</p>
+
+  <button onclick="showScene(4)">في شي أخير إلك</button>
+
 </section>
 
-<footer>صُنعت هذه المفاجأة بكل حب ♡</footer>
+<!-- المشهد الرابع: الرسالة -->
+
+<section class="scene" id="scene4">
+
+  <div class="letter">
+
+    <div class="decoration">♡ ✧ ♡</div>
+
+    <h2>إلى حمودي 🤍</h2>
+
+    <p>
+      حمودي كل عام وأنت بخير يا روح روحي،
+      بتمنى إلك سنة مليانة فرح وراحة وأيام حلوة،
+      وتتحقق فيها كل أمنياتك.
+      <br><br>
+      هاد مو يوم ميلاد عادي،
+      هاد يوم شخص بحبه من أكتر من سنتين،
+      ورغم كل المسافة، إله مكان حلو بقلبي.
+      <br><br>
+      بحبك كتير.
+    </p>
+
+    <div class="signature">كل عام وأنت بخير ♡</div>
+
+  </div>
+
+  <button onclick="showScene(5)">لسه ما خلصت المفاجأة</button>
+
+</section>
+
+<!-- المشهد الخامس: النهاية -->
+
+<section class="scene" id="scene5">
+
+  <div class="heart">♡</div>
+
+  <h1>وهيك خلصت مفاجأتك...</h1>
+
+  <p>
+    بتمنى تكون ابتسمت وأنت تفتحها،
+    وتضل أيامك كلها حلوة.
+  </p>
+
+  <div class="decoration">✧ ♡ ✧</div>
+
+  <p class="small">من قلبي إلك، بكل الحب 🤍</p>
+
+  <button onclick="showScene(1)">ارجع للبداية</button>
+
+</section>
 
 <script>
-function openGift() {
-  document.getElementById("surprise").classList.remove("hidden");
-  document.getElementById("surprise").scrollIntoView({behavior:"smooth"});
+
+let currentScene = 1;
+
+function showScene(number) {
+  document.querySelectorAll('.scene').forEach(scene => {
+    scene.classList.remove('active');
+  });
+
+  document.getElementById('scene' + number).classList.add('active');
+
+  currentScene = number;
+
+  window.scrollTo({top: 0, behavior: 'smooth'});
 }
 
-function showMemories() {
-  document.getElementById("memories").classList.remove("hidden");
-  document.getElementById("memories").scrollIntoView({behavior:"smooth"});
+/* لحن هادئ من نغمات بسيطة */
+
+let audioContext;
+let musicPlaying = false;
+let musicTimer;
+let noteIndex = 0;
+
+const notes = [
+  261.63, 329.63, 392.00, 329.63,
+  293.66, 349.23, 440.00, 392.00
+];
+
+function playNote() {
+  if (!musicPlaying) return;
+
+  if (!audioContext) {
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  }
+
+  if (audioContext.state === 'suspended') {
+    audioContext.resume();
+  }
+
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  oscillator.type = 'sine';
+  oscillator.frequency.value = notes[noteIndex % notes.length];
+
+  gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.045, audioContext.currentTime + 0.12);
+  gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 1.1);
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime + 1.2);
+
+  noteIndex++;
 }
 
-function showWish() {
-  document.getElementById("wish").classList.remove("hidden");
-  document.getElementById("wish").scrollIntoView({behavior:"smooth"});
+function toggleMusic() {
+
+  const button = document.getElementById('musicButton');
+
+  if (!musicPlaying) {
+    musicPlaying = true;
+    playNote();
+    musicTimer = setInterval(playNote, 850);
+    button.innerText = 'إيقاف اللحن';
+  } else {
+    musicPlaying = false;
+    clearInterval(musicTimer);
+    button.innerText = 'تشغيل اللحن ♫';
+  }
+
 }
+
 </script>
 
 </body>
