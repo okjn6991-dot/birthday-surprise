@@ -38,8 +38,14 @@ body {
 }
 
 @keyframes appear {
-  from { opacity: 0; transform: translateY(13px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(13px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 h1, h2, p {
@@ -101,7 +107,7 @@ button:hover {
 }
 
 @keyframes float {
-  0%,100% { transform: translateY(0); }
+  0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-10px); }
 }
 
@@ -138,51 +144,6 @@ button:hover {
   z-index: 3;
 }
 
-/* مشهد القلم */
-
-.pencil-scene {
-  width: 100%;
-  max-width: 300px;
-  height: 180px;
-  position: relative;
-  margin: 15px auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.pencil {
-  font-size: 75px;
-  transform: rotate(-35deg);
-  animation: pencilMove 3s ease-in-out infinite;
-  filter: drop-shadow(0 7px 8px #0005);
-}
-
-@keyframes pencilMove {
-  0%,100% { transform: rotate(-35deg) translateY(0); }
-  50% { transform: rotate(-25deg) translateY(-9px); }
-}
-
-.sparkle {
-  position: absolute;
-  color: #e9b6c1;
-  font-size: 23px;
-  animation: float 2.5s infinite;
-}
-
-.s1 { top: 15px; right: 30px; }
-.s2 { bottom: 20px; left: 35px; animation-delay: .7s; }
-.s3 { top: 55px; left: 25px; animation-delay: 1s; }
-
-.little-heart {
-  position: absolute;
-  bottom: 5px;
-  right: 45px;
-  color: #c9899a;
-  font-size: 30px;
-  transform: rotate(-15deg);
-}
-
 /* الرسالة */
 
 .letter {
@@ -198,12 +159,6 @@ button:hover {
   animation: appear 1.2s ease;
 }
 
-.letter h2 {
-  font-family: 'Amiri', serif;
-  color: #95616f;
-  font-size: 29px;
-}
-
 .letter p {
   color: #634c51;
   font-size: 16px;
@@ -217,17 +172,44 @@ button:hover {
   margin-top: 15px;
 }
 
+/* صورة الطفولة */
+
+.memory-photo {
+  width: 100%;
+  max-width: 360px;
+  max-height: 430px;
+  object-fit: contain;
+  border-radius: 9px;
+  box-shadow: 0 12px 35px #0006;
+  animation: appear 1.2s ease;
+}
+
+.memory-text {
+  max-width: 390px;
+  margin: 20px auto 0;
+  color: #f1dfdc;
+  font-size: 15px;
+  line-height: 2.2;
+}
+
+/* الزخارف المتحركة */
+
 .floating {
   position: fixed;
   pointer-events: none;
   color: #e4b2bd;
   opacity: .5;
   animation: drift 9s linear infinite;
+  z-index: 0;
 }
 
 @keyframes drift {
-  from { transform: translateY(110vh) rotate(0deg); }
-  to { transform: translateY(-10vh) rotate(180deg); }
+  from {
+    transform: translateY(110vh) rotate(0deg);
+  }
+  to {
+    transform: translateY(-10vh) rotate(180deg);
+  }
 }
 
 .music-button {
@@ -254,20 +236,31 @@ button:hover {
 تشغيل اللحن ♫
 </button>
 
-<!-- المشهد الأول -->
+<!-- الصفحة الأولى -->
 
 <section class="scene active" id="scene1">
+
   <div class="decoration">♡ ✧ ♡</div>
+
+  <h1 style="direction:ltr; font-size:clamp(27px,7vw,39px);">
+    Happy Birthday My Loove
+  </h1>
+
   <div class="heart">♡</div>
 
   <h1>حمودي، عندي إلك مفاجأة صغيرة 🤍</h1>
 
-  <p>في شي بسيط حبيت أعمله إلك<br>ومخبّيته هون مخصوص.</p>
+  <p>
+    في شي بسيط حبيت أعمله إلك بهاد اليوم ومخبّيه هون.
+  </p>
 
-  <button onclick="showScene(2)">اضغط هون لتفتح هديتك</button>
+  <button onclick="showScene(2)">
+    اضغط هون لتفتح هديتك
+  </button>
+
 </section>
 
-<!-- المشهد الثاني -->
+<!-- الصفحة الثانية: الظرف -->
 
 <section class="scene" id="scene2">
 
@@ -275,13 +268,18 @@ button:hover {
 
   <h1>إلك رسالة صغيرة...</h1>
 
-  <p>بس قبل ما تفتحها،<br>لسه في شي تاني ناطرَك.</p>
+  <p>
+    بس قبل ما تفتحها،<br>
+    لسه في شي تاني ناطرَك.
+  </p>
 
-  <button onclick="showScene(3)">كمّل المفاجأة 🤍</button>
+  <button onclick="showScene(3)">
+    كمّل المفاجأة 🤍
+  </button>
 
 </section>
 
-<!-- المشهد الثالث: القلم -->
+<!-- الصفحة الثالثة: بدون قلم -->
 
 <section class="scene" id="scene3">
 
@@ -289,32 +287,24 @@ button:hover {
 
   <h1>كل حكاية حلوة إلها لمسة خاصة</h1>
 
-  <div class="pencil-scene">
-    <span class="sparkle s1">✦</span>
-    <span class="sparkle s2">✧</span>
-    <span class="sparkle s3">♡</span>
-    <div class="pencil">✏️</div>
-    <span class="little-heart">♡</span>
-  </div>
-
-  <p>
+  <p style="margin:5px 0;">
     وفي حكايات بتصير حلوة<br>
     حتى لو كانت بيننا وبينها مسافات.
   </p>
 
-  <button onclick="showScene(4)">في شي أخير إلك</button>
+  <button onclick="showScene(4)">
+    يلا تشوف الرسالة اللي من قلبي 🥹
+  </button>
 
 </section>
 
-<!-- المشهد الرابع: الرسالة -->
+<!-- الصفحة الرابعة: الرسالة -->
 
 <section class="scene" id="scene4">
 
   <div class="letter">
 
     <div class="decoration">♡ ✧ ♡</div>
-
-    <h2>إلى حمودي 🤍</h2>
 
     <p>
       حمودي كل عام وأنت بخير يا روح روحي،
@@ -332,13 +322,37 @@ button:hover {
 
   </div>
 
-  <button onclick="showScene(5)">لسه ما خلصت المفاجأة</button>
+  <button onclick="showScene(5)">
+    في ذكرى حلوة بدي أفرجيك ياها 🤍
+  </button>
 
 </section>
 
-<!-- المشهد الخامس: النهاية -->
+<!-- الصفحة الخامسة: صورتكم وأنتم صغار -->
 
 <section class="scene" id="scene5">
+
+  <div class="decoration">♡ ✧ ♡</div>
+
+  <img
+    class="memory-photo"
+    src="./Screenshot_20261202-153624.jpg"
+    alt="صورتنا وإحنا صغار"
+  >
+
+  <p class="memory-text">
+    أكثر من سنتين ولسه أنت أجمل أيامي عنجد نيال قلبي فيك ولو المسافات بتحكي رح تحكيلك اديش بحبك يمكن هي صورة جمعتنا ونحنا صغار بس الحقيقة إنك ساكن بقلبي وكل مرة بشوفها بحس إن المسافة ما قدرت تبعدك عني أنت مو بس بالصورة أنت بكل قلبي❤️❤️
+  </p>
+
+  <button onclick="showScene(6)">
+    كمّل 🤍
+  </button>
+
+</section>
+
+<!-- الصفحة السادسة: النهاية الأصلية -->
+
+<section class="scene" id="scene6">
 
   <div class="heart">♡</div>
 
@@ -353,27 +367,30 @@ button:hover {
 
   <p class="small">من قلبي إلك، بكل الحب 🤍</p>
 
-  <button onclick="showScene(1)">ارجع للبداية</button>
+  <button onclick="showScene(1)">
+    ارجع للبداية
+  </button>
 
 </section>
 
 <script>
 
-let currentScene = 1;
-
 function showScene(number) {
+
   document.querySelectorAll('.scene').forEach(scene => {
     scene.classList.remove('active');
   });
 
   document.getElementById('scene' + number).classList.add('active');
 
-  currentScene = number;
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
 
-  window.scrollTo({top: 0, behavior: 'smooth'});
 }
 
-/* لحن هادئ من نغمات بسيطة */
+/* اللحن الهادئ */
 
 let audioContext;
 let musicPlaying = false;
@@ -386,10 +403,14 @@ const notes = [
 ];
 
 function playNote() {
+
   if (!musicPlaying) return;
 
   if (!audioContext) {
-    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    audioContext = new (
+      window.AudioContext ||
+      window.webkitAudioContext
+    )();
   }
 
   if (audioContext.state === 'suspended') {
@@ -400,11 +421,24 @@ function playNote() {
   const gain = audioContext.createGain();
 
   oscillator.type = 'sine';
-  oscillator.frequency.value = notes[noteIndex % notes.length];
 
-  gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.045, audioContext.currentTime + 0.12);
-  gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 1.1);
+  oscillator.frequency.value =
+    notes[noteIndex % notes.length];
+
+  gain.gain.setValueAtTime(
+    0.0001,
+    audioContext.currentTime
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    0.045,
+    audioContext.currentTime + 0.12
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    0.0001,
+    audioContext.currentTime + 1.1
+  );
 
   oscillator.connect(gain);
   gain.connect(audioContext.destination);
@@ -413,21 +447,32 @@ function playNote() {
   oscillator.stop(audioContext.currentTime + 1.2);
 
   noteIndex++;
+
 }
 
 function toggleMusic() {
 
-  const button = document.getElementById('musicButton');
+  const button =
+    document.getElementById('musicButton');
 
   if (!musicPlaying) {
+
     musicPlaying = true;
+
     playNote();
+
     musicTimer = setInterval(playNote, 850);
+
     button.innerText = 'إيقاف اللحن';
+
   } else {
+
     musicPlaying = false;
+
     clearInterval(musicTimer);
+
     button.innerText = 'تشغيل اللحن ♫';
+
   }
 
 }
